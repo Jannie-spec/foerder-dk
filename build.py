@@ -40,6 +40,12 @@ def places_inline():
 
 NAV = [("", "Hjem"), ("butikken", "Butikken"), ("reception", "Reception")]
 
+# Førders åbningstider i december 2026 (særlige dage; lukkede dage er receptionen i Jylkat).
+# Ret her og i RECEP-teksten, når tiderne fra 21/12 kendes.
+HOURS = [("2026-12-03", "2026-12-03", "10:00", "17:00"), ("2026-12-04", "2026-12-05", "12:00", "20:00"),
+         ("2026-12-06", "2026-12-06", "12:00", "17:00"), ("2026-12-10", "2026-12-12", "10:00", "17:00"),
+         ("2026-12-17", "2026-12-19", "10:00", "17:00")]
+
 
 def page(slug, title, desc, body):
     canon = DOMAIN + "/" + slug
@@ -50,10 +56,10 @@ def page(slug, title, desc, body):
           "email": EMAIL, "telephone": PHONE,
           "address": {"@type": "PostalAddress", "streetAddress": "Brøddegade 28", "postalCode": "3760",
                       "addressLocality": "Gudhjem", "addressRegion": "Bornholm", "addressCountry": "DK"},
-          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-              "opens": "09:00", "closes": "17:00"}],
-          "sameAs": [FB, IG], "parentOrganization": {"@type": "Hotel", "name": "Klippen Hotel", "url": "https://www.hotelklippen.com"}}
+          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": a, "validThrough": b,
+              "opens": o, "closes": c} for a, b, o, c in HOURS],
+          "sameAs": [FB, IG],
+          "parentOrganization": {"@type": "Organization", "name": "Klippen Hotel", "url": "https://www.hotelklippen.com"}}
     robots = '<meta name="robots" content="noindex">' if BASE else ""
     return f"""<!DOCTYPE html>
 <html lang="da">
@@ -67,6 +73,7 @@ def page(slug, title, desc, body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Førder">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}{M}Udefra.jpg"><meta property="og:locale" content="da_DK">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{link('/assets/fonts/source-serif.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{link('/assets/site.css')}?v={VER}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -108,7 +115,7 @@ HOME = page("", "Førder – butik og fælles reception i Gudhjem, Bornholm",
 <section><div class="wrap split">
 <div><h2>Fælles reception</h2>
 <p>Førder er fælles reception for {places_inline()}. Kig ind i Brøddegade 28, så hjælper vi dig godt i gang med opholdet i Gudhjem.</p>
-<p class="hours">Åbent dagligt kl. 9–17 · I sommerferien kl. 9–21</p>
+<p class="hours">Åbningstider i december: se <a href="{link('/reception')}">Reception</a>. Når Førder er lukket, er receptionen i Jylkat ved havnen.</p>
 <div class="btns"><a class="btn" href="{link('/reception')}">Om receptionen</a></div></div>
 <figure><img src="{M}foerder-logoer-4___serialized1.jpg" alt="Logoer for Grevens Dal, Skt. Jørgens Gaard, Therns og Therns Hostel" loading="lazy"></figure>
 </div></section>
@@ -140,16 +147,16 @@ BUTIK = page("butikken", "Butikken – bornholmske varer i Gudhjem | Førder",
 <div><dt>Hudpleje</dt><dd>Meraki og Ecooking.</dd></div>
 </dl>
 <p class="lead" style="margin-top:36px">Kig ind, når du går en tur i byen. Snart kan du også købe bornholmske varer og gavekurve i vores webshop.</p>
-<p class="hours">Brøddegade 28, Gudhjem · Åbent dagligt kl. 9–17 · I sommerferien kl. 9–21</p>
+<p class="hours">Brøddegade 28, Gudhjem · Åbningstider i december: se <a href="{link('/reception')}">Reception</a></p>
 </div></section>""")
 
 RECEP = page("reception", "Reception i Gudhjem – Klippen Hotel & Therns Hostel | Førder",
- "Førder i Brøddegade 28 er fælles reception for Klippen Hotel (Grevens Dal, Skt. Jørgens Gaard, Therns) og Therns Hostel i Gudhjem. Åbent dagligt kl. 9–17.",
+ "Fælles reception for Klippen Hotel og Therns Hostel i Brøddegade 28, Gudhjem. Når Førder er lukket, er receptionen i Jylkat ved havnen.",
  f"""<section class="hero"><div class="wrap split">
 <div><h1>Reception i Gudhjem</h1>
 <p class="lead">Førder i Brøddegade 28 er fælles reception for {places_inline()}. Her får du svar på spørgsmål og gode råd om Gudhjem og Bornholm.</p>
 <p>Receptionen hjælper med cykeludlevering, betaling for honestybaren og bestilling af rengøring eller nye håndklæder (senest kl. 10).</p>
-<p class="hours">Åbent dagligt kl. 9–17 · I sommerferien kl. 9–21</p>
+<p class="hours">Åbningstider i december: Tor 3. dec. 10–17 · Fre 4. og lør 5. dec. 12–20 · Søn 6. dec. 12–17 · Tor–lør 10.–12. og 17.–19. dec. 10–17. Når Førder er lukket, er receptionen i Jylkat ved havnen kl. 12–21 (27. nov.–20. dec.). Ellers ring {PHONE}.</p>
 <p>Kontakt: <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
 <div class="btns"><a class="btn" href="https://www.hotelklippen.com/book-overnatning">Book Klippen Hotel</a><a class="btn ghost" href="https://therns.dk/book-nu/">Book Therns Hostel</a></div></div>
 <figure class="tall"><img src="{M}foerder-2.jpg" alt="Receptionen i Førder"><figcaption>Receptionen i Førder</figcaption></figure>
