@@ -14,6 +14,8 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # Backup af den gamle side er ikke offentlig
 RewriteRule ^_wsb-backup(/|$) - [F,L]
+# Gammel formular fra Website Builder bruges ikke længere (sikkerhed 16.12.2026)
+RewriteRule ^sendmail\.php$ - [F,L]
 
 # Adresser med .html eller skråstreg til sidst -> den rene adresse
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
@@ -38,6 +40,9 @@ RewriteRule ^(.+)$ /$1.html [L]
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
