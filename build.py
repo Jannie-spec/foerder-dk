@@ -154,7 +154,7 @@ RECEP = page("reception", "Reception i Gudhjem – Klippen Hotel & Therns Hostel
 <div><h1>Reception i Gudhjem</h1>
 <p class="lead">Førder i Brøddegade 28 er fælles reception for {places_inline()}. Her får du svar på spørgsmål og gode råd om Gudhjem og Bornholm.</p>
 <p>Receptionen hjælper med cykeludlevering, betaling for honestybaren og bestilling af rengøring eller nye håndklæder (senest kl. 10).</p>
-<p class="hours">Reception: Ring {PHONE} – vi er i Gudhjem hver dag og kommer gerne forbi. Førder og Jylkat holder vinterlukket fra 21. december, men Førder kan åbnes efter aftale. (Lørdag 19. dec. har Førder åbent kl. 10–17.)</p>
+<p class="hours">Reception: Ring {PHONE} – vi er i Gudhjem hver dag og kommer gerne forbi. Førder og Jylkat holder vinterlukket fra 21. december, men Førder kan åbnes efter aftale.</p>
 <p>Kontakt: <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
 <div class="btns"><a class="btn" href="https://www.hotelklippen.com/book-overnatning">Book Klippen Hotel</a><a class="btn ghost" href="https://therns.dk/book-nu/">Book Therns Hostel</a></div></div>
 <figure class="tall"><img src="{M}foerder-2.jpg" alt="Receptionen i Førder"><figcaption>Receptionen i Førder</figcaption></figure>
